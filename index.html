@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WMS World — Onboarding Guide | Made4net</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-dark: #0F6E56;
+    --teal-mid: #5DCAA5;
+    --bg: #FAFAF8;
+    --surface: #FFFFFF;
+    --border: #E8E6E0;
+    --text: #1A1A18;
+    --muted: #6B6B66;
+    --hint: #9E9C96;
+    --info-bg: #EFF6FF;
+    --info-border: #BFDBFE;
+    --info-text: #1E40AF;
+    --warn-bg: #FFFBEB;
+    --warn-border: #FDE68A;
+    --warn-text: #92400E;
+    --radius: 8px;
+    --radius-lg: 12px;
+    --sidebar-w: 230px;
+  }
+
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  /* Top bar */
+  #topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .logo-dot {
+    width: 22px; height: 22px;
+    background: var(--teal);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .logo-dot svg { width: 13px; height: 13px; fill: white; }
+  .logo-sub { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 2px; }
+  #progress-wrap { display: flex; align-items: center; gap: 10px; }
+  #progress-label { font-size: 12px; color: var(--muted); white-space: nowrap; }
+  #progress-track { width: 120px; height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  #progress-fill { height: 100%; background: var(--teal); transition: width .35s ease; width: 12.5%; border-radius: 2px; }
+
+  /* Layout */
+  #layout { display: flex; min-height: calc(100vh - 52px); }
+
+  /* Sidebar */
+  #sidebar {
+    width: var(--sidebar-w);
+    flex-shrink: 0;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    padding: 20px 0;
+    position: sticky;
+    top: 52px;
+    height: calc(100vh - 52px);
+    overflow-y: auto;
+  }
+  .nl {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--hint);
+    padding: 10px 20px 4px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 20px;
+    cursor: pointer;
+    color: var(--muted);
+    font-size: 13px;
+    border: none;
+    background: none;
+    width: 100%;
+    text-align: left;
+    transition: background .12s, color .12s;
+    border-right: 2px solid transparent;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-item:hover { background: var(--teal-light); color: var(--teal-dark); }
+  .nav-item.active {
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    font-weight: 500;
+    border-right-color: var(--teal);
+  }
+  .nav-item svg { width: 15px; height: 15px; flex-shrink: 0; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Content */
+  #content {
+    flex: 1;
+    padding: 36px 48px 60px;
+    max-width: 780px;
+  }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Typography */
+  h1 { font-size: 26px; font-weight: 600; margin-bottom: 4px; line-height: 1.25; }
+  h2 { font-size: 16px; font-weight: 600; margin: 28px 0 10px; }
+  h3 { font-size: 14px; font-weight: 600; margin: 18px 0 6px; }
+  p { color: var(--muted); margin-bottom: 10px; font-size: 13.5px; }
+  .page-sub { font-size: 12px; color: var(--hint); margin-bottom: 22px; font-family: 'DM Mono', monospace; }
+
+  /* Callouts */
+  .callout {
+    background: var(--info-bg);
+    border: 1px solid var(--info-border);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 13px;
+    color: var(--info-text);
+    line-height: 1.6;
+  }
+  .callout strong { font-weight: 600; }
+  .callout-warn {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: var(--warn-text);
+  }
+  .callout-teal {
+    background: var(--teal-light);
+    border-color: var(--teal-mid);
+    color: var(--teal-dark);
+  }
+
+  /* Cards */
+  .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 12px 0; }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    transition: border-color .15s;
+  }
+  .card:hover { border-color: var(--teal-mid); }
+  .card-icon { font-size: 20px; margin-bottom: 8px; }
+  .card-title { font-size: 13px; font-weight: 600; margin-bottom: 4px; color: var(--text); }
+  .card p { font-size: 12px; margin: 0; }
+
+  /* Flow steps */
+  .flow { margin: 12px 0; }
+  .flow-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .flow-step:last-child { border-bottom: none; }
+  .step-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    font-weight: 600;
+    flex-shrink: 0;
+    font-family: 'DM Mono', monospace;
+  }
+  .step-body { flex: 1; }
+  .step-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
+  .step-desc { font-size: 12px; color: var(--muted); line-height: 1.55; }
+
+  /* Table */
+  .kv-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+  .kv-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .kv-table td:first-child { font-weight: 500; color: var(--text); width: 140px; font-family: 'DM Mono', monospace; font-size: 12px; white-space: nowrap; }
+  .kv-table td:last-child { color: var(--muted); }
+  .kv-table tr:last-child td { border-bottom: none; }
+
+  /* Video links */
+  .video-list { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+  .video-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    text-decoration: none;
+    color: var(--text);
+    font-size: 13px;
+    transition: border-color .15s, background .15s;
+  }
+  .video-link:hover { border-color: var(--teal-mid); background: var(--teal-light); }
+  .video-thumb {
+    width: 32px; height: 32px;
+    background: #DC2626;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: white;
+  }
+  .video-thumb svg { width: 14px; height: 14px; fill: white; }
+  .video-meta { flex: 1; }
+  .video-title { font-size: 13px; font-weight: 500; }
+  .video-sub { font-size: 11px; color: var(--hint); margin-top: 1px; }
+  .ext-icon { width: 14px; height: 14px; stroke: var(--hint); flex-shrink: 0; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Badges */
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 20px; font-size: 11px; font-weight: 500; margin-right: 4px; }
+  .badge-blue { background: var(--info-bg); color: var(--info-text); border: 1px solid var(--info-border); }
+  .badge-green { background: var(--teal-light); color: var(--teal-dark); border: 1px solid var(--teal-mid); }
+  .badge-orange { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-border); }
+
+  /* Nav button */
+  .nav-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 18px;
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    margin-top: 28px;
+    font-family: 'DM Sans', sans-serif;
+    transition: background .15s;
+  }
+  .nav-btn:hover { background: var(--teal-dark); }
+  .nav-btn svg { width: 14px; height: 14px; stroke: white; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+  /* Divider */
+  hr { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+  /* Glossary */
+  .gloss-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 24px; margin: 10px 0; }
+  .gloss-item { padding: 7px 0; border-bottom: 1px solid var(--border); }
+  .gloss-term { font-size: 12.5px; font-weight: 600; color: var(--text); font-family: 'DM Mono', monospace; }
+  .gloss-def { font-size: 12px; color: var(--muted); margin-top: 1px; line-height: 1.5; }
+
+  /* Two col */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+
+  /* Scrollbar */
+  #sidebar::-webkit-scrollbar { width: 4px; }
+  #sidebar::-webkit-scrollbar-track { background: transparent; }
+  #sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  @media (max-width: 700px) {
+    #sidebar { display: none; }
+    #content { padding: 24px 20px 48px; }
+    .two-col, .gloss-grid { grid-template-columns: 1fr; }
+    #topbar { padding: 0 16px; }
+    #progress-track { width: 80px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Top bar -->
+<div id="topbar">
+  <div class="logo">
+    <div class="logo-dot">
+      <svg viewBox="0 0 13 13"><rect x="1" y="1" width="5" height="5" rx="1"/><rect x="7" y="1" width="5" height="5" rx="1"/><rect x="1" y="7" width="5" height="5" rx="1"/><rect x="7" y="7" width="5" height="5" rx="1"/></svg>
+    </div>
+    Made4net <span class="logo-sub">/ WMS World</span>
+  </div>
+  <div id="progress-wrap">
+    <span id="progress-label">Module 1 of 8</span>
+    <div id="progress-track"><div id="progress-fill"></div></div>
+  </div>
+</div>
+
+<div id="layout">
+
+<!-- Sidebar -->
+<div id="sidebar">
+  <div class="nl">Foundation</div>
+  <button class="nav-item active" data-page="0">
+    <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Supply chain
+  </button>
+  <button class="nav-item" data-page="1">
+    <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+    Orders & finance
+  </button>
+  <button class="nav-item" data-page="2">
+    <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+    Inventory
+  </button>
+
+  <div class="nl" style="margin-top:8px">The warehouse</div>
+  <button class="nav-item" data-page="3">
+    <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
+    Warehouse 101
+  </button>
+  <button class="nav-item" data-page="4">
+    <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    Inbound
+  </button>
+  <button class="nav-item" data-page="5">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+    Outbound
+  </button>
+  <button class="nav-item" data-page="6">
+    <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+    What is a WMS?
+  </button>
+
+  <div class="nl" style="margin-top:8px">Your role</div>
+  <button class="nav-item" data-page="7">
+    <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+    Implementation & QA
+  </button>
+</div>
+
+<!-- Content -->
+<div id="content">
+
+<!-- Page 0 -->
+<div class="page active" id="page-0">
+  <h1>The supply chain world</h1>
+  <p class="page-sub">module 01 / 08 &nbsp;·&nbsp; start here — no prior knowledge needed</p>
+  <p>A supply chain is the end-to-end journey of a product: from raw materials, through manufacturing, into a warehouse, and finally to a customer. Every company selling physical goods has one, whether they manage it themselves or outsource it.</p>
+  <div class="callout callout-teal">
+    <strong>Simple example:</strong> You order sneakers online. A factory made them, a freight carrier moved them to a distribution center, warehouse workers picked and packed your pair, and UPS delivered it. That whole system — from factory floor to your doorstep — is the supply chain.
+  </div>
+  <h2>The main players</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">🏭</div><div class="card-title">Manufacturer / Supplier</div><p>Makes or sources the product. Sells to distributors or retailers.</p></div>
+    <div class="card"><div class="card-icon">🏢</div><div class="card-title">Distributor / 3PL</div><p>Stores inventory and fulfills orders on behalf of others. The warehouse lives here.</p></div>
+    <div class="card"><div class="card-icon">🛒</div><div class="card-title">Retailer / Customer</div><p>Buys products to sell onward, or is the end consumer themselves.</p></div>
+    <div class="card"><div class="card-icon">🚛</div><div class="card-title">Carrier / Freight</div><p>Moves goods between locations — trucks, ships, planes, couriers.</p></div>
+  </div>
+  <h2>Product flow — high level</h2>
+  <div class="flow">
+    <div class="flow-step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Procurement</div><div class="step-desc">A company places a Purchase Order (PO) with a supplier. "We need 5,000 units of item X by date Y."</div></div></div>
+    <div class="flow-step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Inbound / receiving</div><div class="step-desc">Goods arrive at the warehouse. Workers verify, count, and put them away into storage.</div></div></div>
+    <div class="flow-step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Storage & inventory</div><div class="step-desc">Products sit in the warehouse, tracked by location and quantity in real time.</div></div></div>
+    <div class="flow-step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Order fulfillment / outbound</div><div class="step-desc">A customer places a Sales Order (SO). Workers pick, pack, and ship the items.</div></div></div>
+    <div class="flow-step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Delivery & returns</div><div class="step-desc">Carrier delivers to the customer. Returns (reverse logistics) flow back into the warehouse.</div></div></div>
+  </div>
+  <h2>Recommended videos</h2>
+  <div class="video-list">
+    <a class="video-link" href="https://www.youtube.com/watch?v=Mi1QBxVjZAg" target="_blank" rel="noopener">
+      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+      <div class="video-meta"><div class="video-title">What is Supply Chain Management?</div><div class="video-sub">CSCMP — ~5 min, zero-to-one overview</div></div>
+      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+    <a class="video-link" href="https://www.youtube.com/watch?v=fXpiNz2Vbug" target="_blank" rel="noopener">
+      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+      <div class="video-meta"><div class="video-title">How Supply Chain Works (DHL animated)</div><div class="video-sub">End-to-end animated walk-through — ~4 min</div></div>
+      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+  </div>
+  <button class="nav-btn" onclick="go(1)">Next: Orders & finance <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+</div>
+
+<!-- Page 1 -->
+<div class="page" id="page-1">
+  <h1>Orders & finance</h1>
+  <p class="page-sub">module 02 / 08 &nbsp;·&nbsp; the documents that drive everything</p>
+  <p>Every physical movement in supply chain is triggered by a document. These are what the WMS reads, tracks, and processes. Understanding them is essential.</p>
+  <h3><span class="badge badge-blue">Inbound</span> Purchase Order (PO)</h3>
+  <p>A company orders goods from a supplier — "send us X units of item Y at price Z by date D." The warehouse receives goods <em>against</em> a PO, checking what arrived vs. what was expected.</p>
+  <h3><span class="badge badge-green">Outbound</span> Sales Order (SO)</h3>
+  <p>A customer places an order — "ship these items to this address." The WMS uses the SO to drive picking, packing, and shipping.</p>
+  <h3><span class="badge badge-orange">Finance</span> Invoice & 3-way match</h3>
+  <p>After goods are received, the supplier bills the company. Finance does a 3-way match: PO + actual receipt + invoice. All three must align before payment is released.</p>
+  <div class="callout">
+    <strong>Why this matters for your role:</strong> If a PO is missing or wrong, the warehouse can't receive goods. If an SO has bad data (wrong address, wrong item), the shipment fails. You'll constantly trace operational problems back to these source documents.
+  </div>
+  <h2>Other documents to know</h2>
+  <table class="kv-table">
+    <tr><td>ASN</td><td>Advanced Shipment Notice — supplier tells the warehouse "your order is en route, here's exactly what's in it." Enables faster, more accurate receiving.</td></tr>
+    <tr><td>BOL</td><td>Bill of Lading — legal document traveling with the truck. Proof of what was shipped.</td></tr>
+    <tr><td>Packing list</td><td>Inside each shipment — lists exactly what's in each box. Used to verify receipt.</td></tr>
+    <tr><td>RMA</td><td>Return Merchandise Authorization — authorizes a customer return. Triggers inbound return processing in the WMS.</td></tr>
+    <tr><td>Transfer Order</td><td>Moves inventory between locations within a warehouse or between sites.</td></tr>
+  </table>
+  <h2>Financial impact of the warehouse</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-title">COGS accuracy</div><p>Wrong inventory = wrong cost of goods sold. Financial statements are only as good as the underlying data.</p></div>
+    <div class="card"><div class="card-title">Carrying cost</div><p>Holding inventory costs money: space, insurance, risk of obsolescence. A WMS minimizes waste.</p></div>
+    <div class="card"><div class="card-title">Shrinkage</div><p>Lost, stolen, or damaged inventory. A good WMS tracks and flags this precisely.</p></div>
+    <div class="card"><div class="card-title">Order accuracy</div><p>Shipping the wrong item means returns, re-shipment cost, and lost customer trust.</p></div>
+  </div>
+  <button class="nav-btn" onclick="go(2)">Next: Inventory <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+</div>
+
+<!-- Page 2 -->
+<div class="page" id="page-2">
+  <h1>Inventory basics</h1>
+  <p class="page-sub">module 03 / 08 &nbsp;·&nbsp; the heart of the system</p>
+  <p>Inventory is everything the warehouse is responsible for. Knowing what you have, where it is, how much, and in what condition — that's the core job of a WMS.</p>
+  <h2>Key concepts</h2>
+  <table class="kv-table">
+    <tr><td>SKU</td><td>Stock Keeping Unit — unique code per product variant. "Nike Air Max, Size 10, White" = one SKU. "Size 11, White" = different SKU.</td></tr>
+    <tr><td>Lot / Batch</td><td>A group of items produced or received together. Critical in food and pharma for traceability and recalls.</td></tr>
+    <tr><td>Serial #</td><td>A unique ID for one specific item. Used for high-value or regulated goods (electronics, medical devices).</td></tr>
+    <tr><td>Expiry date</td><td>Common in perishables. WMS uses FEFO logic to ensure oldest dates ship first.</td></tr>
+    <tr><td>On-hand qty</td><td>Total inventory physically present in the warehouse right now.</td></tr>
+    <tr><td>Available qty</td><td>On-hand minus what's already reserved for open orders. What's actually free to sell.</td></tr>
+    <tr><td>Allocated</td><td>Inventory reserved for a specific order but not yet physically picked.</td></tr>
+  </table>
+  <h2>Rotation methods</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-title">FIFO</div><p>First In, First Out. Oldest items ship first. Standard in food & beverage.</p></div>
+    <div class="card"><div class="card-title">FEFO</div><p>First Expired, First Out. Nearest expiry ships first, regardless of receipt date.</p></div>
+    <div class="card"><div class="card-title">LIFO</div><p>Last In, First Out. More common in accounting contexts than physical operations.</p></div>
+    <div class="card"><div class="card-title">Avg cost</div><p>All units of a SKU share the same average cost. Simple but less precise.</p></div>
+  </div>
+  <div class="callout callout-warn">
+    <strong>Key truth:</strong> If the system says 100 units but there are really 80, every downstream process — orders, purchasing, finance — runs on false data. Inventory accuracy is foundational to everything.
+  </div>
+  <h2>Cycle counting vs. physical inventory</h2>
+  <p>Warehouses can't shut down annually to count everything. Instead they use cycle counting — systematically counting a portion of inventory every day. A WMS schedules and tracks this automatically. A full physical inventory still happens periodically, typically at year-end.</p>
+  <button class="nav-btn" onclick="go(3)">Next: Warehouse 101 <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+</div>
+
+<!-- Page 3 -->
+<div class="page" id="page-3">
+  <h1>Warehouse 101</h1>
+  <p class="page-sub">module 04 / 08 &nbsp;·&nbsp; the physical environment</p>
+  <p>Before configuring a WMS, you need to understand how a warehouse is physically organized. Every software configuration decision maps to something real on the floor.</p>
+  <h2>Layout terminology</h2>
+  <table class="kv-table">
+    <tr><td>Dock door</td><td>Where trucks back up to load/unload. Inbound and outbound docks are often separate.</td></tr>
+    <tr><td>Staging area</td><td>Holding zone near the docks. Goods wait here before being put away or loaded onto a truck.</td></tr>
+    <tr><td>Aisle</td><td>Walkway between rows of racking. Aisle names/numbers form part of every location code.</td></tr>
+    <tr><td>Rack / Bay</td><td>The shelving structure, usually with multiple vertical levels.</td></tr>
+    <tr><td>Location / Bin</td><td>Specific addressable slot where inventory sits. Example: A-01-03-02 = Aisle A, Bay 01, Level 03, Slot 02.</td></tr>
+    <tr><td>Zone</td><td>Logical grouping of locations by product type, temperature, or workflow. E.g., Frozen Zone, Pick Zone.</td></tr>
+    <tr><td>Reserve storage</td><td>Where full pallets or cases live. Replenished to pick faces when those run low.</td></tr>
+    <tr><td>Pick face</td><td>Accessible slot (ground or eye level) where workers pick individual units for orders.</td></tr>
+  </table>
+  <div class="callout callout-teal">
+    <strong>Location master:</strong> One of the first things you'll configure in any WMS implementation. A complete digital map of every slot in the warehouse — zone, aisle, rack, level, slot, and capacity. Getting this right is foundational. Everything else depends on it.
+  </div>
+  <h2>Recommended videos</h2>
+  <div class="video-list">
+    <a class="video-link" href="https://www.youtube.com/watch?v=PYkmGqhRQEk" target="_blank" rel="noopener">
+      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+      <div class="video-meta"><div class="video-title">How a Modern Distribution Center Works (DHL)</div><div class="video-sub">Visual floor tour of a real DC — ~6 min</div></div>
+      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+    <a class="video-link" href="https://www.youtube.com/watch?v=UKy4glp8vyA" target="_blank" rel="noopener">
+      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+      <div class="video-meta"><div class="video-title">Warehouse Layout & Design Basics (Kardex)</div><div class="video-sub">Zones, flow, and storage types — ~8 min</div></div>
+      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+  </div>
+  <button class="nav-btn" onclick="go(4)">Next: Inbound operations <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+</div>
+
+<!-- Page 4 -->
+<div class="page" id="page-4">
+  <h1>Inbound operations</h1>
+  <p class="page-sub">module 05 / 08 &nbsp;·&nbsp; how goods enter the warehouse</p>
+  <p>Inbound is where inventory is created in the system. Errors here cascade downstream — garbage in, garbage out. Getting receiving right is non-negotiable.</p>
+  <div class="flow">
+    <div class="flow-step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Appointment scheduling</div><div class="step-desc">Carriers book a time slot at the dock. Prevents congestion. Managed by the WMS or a Yard Management System (YMS).</div></div></div>
+    <div class="flow-step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Truck arrival & check-in</div><div class="step-desc">Driver arrives. Yard assigns a dock door. Truck backs in.</div></div></div>
+    <div class="flow-step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Unloading</div><div class="step-desc">Workers or forklifts move pallets/cases to the staging area, still linked to the PO or ASN.</div></div></div>
+    <div class="flow-step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Receiving</div><div class="step-desc">Workers scan barcodes, confirm quantities against the PO/ASN. WMS creates inventory records. Discrepancies (overages, shortages, damage) are flagged.</div></div></div>
+    <div class="flow-step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Quality check (QC)</div><div class="step-desc">Some warehouses inspect a sample before accepting goods. Failed items go to a hold location for supplier resolution.</div></div></div>
+    <div class="flow-step"><div class="step-num">6</div><div class="step-body"><div class="step-title">Put-away</div><div class="step-desc">WMS directs workers to specific storage locations based on configured rules (zone, velocity, product type). A scan confirms correct placement.</div></div></div>
+    <div class="flow-step"><div class="step-num">7</div><div class="step-body"><div class="step-title">Cross-docking (advanced)</div><div class="step-desc">Some items skip storage entirely — arrive, get sorted by outbound order, and are re-loaded the same day. Zero put-away cost, requires tight coordination.</div></div></div>
+  </div>
+  <div class="callout callout-teal">
+    <strong>Key concept — License Plate (LP/SSCC):</strong> A barcode label on a pallet representing all inventory inside it. One scan tells the system every SKU, quantity, lot, and expiry date on that pallet. Much faster than scanning each item individually.
+  </div>
+  <div class="video-list">
+    <a class="video-link" href="https://www.youtube.com/watch?v=o3ZKFeOA2rQ" target="_blank" rel="noopener">
+      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+      <div class="video-meta"><div class="video-title">Warehouse Receiving Process Explained</div><div class="video-sub">Covers receiving, ASN, and put-away — ~7 min</div></div>
+      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+  </div>
+  <button class="nav-btn" onclick="go(5)">Next: Outbound operations <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+</div>
+
+<!-- Page 5 -->
+<div class="page" id="page-5">
+  <h1>Outbound operations</h1>
+  <p class="page-sub">module 06 / 08 &nbsp;·&nbsp; how orders leave the warehouse</p>
+  <p>Outbound is where most warehouse labor is concentrated and where accuracy pressure is highest. This is the make-or-break part of customer experience.</p>
+  <div class="flow">
+    <div class="flow-step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Order import & release</div><div class="step-desc">Sales Orders arrive from an ERP or e-commerce platform. WMS validates inventory availability and releases orders to the warehouse floor.</div></div></div>
+    <div class="flow-step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Wave planning</div><div class="step-desc">WMS groups orders into waves — batches optimized by shipping deadline, carrier, zone, or priority. One of the most powerful WMS features.</div></div></div>
+    <div class="flow-step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Picking</div><div class="step-desc">Workers collect items following an optimized path the WMS provides. Methods: single-order, batch pick, zone pick, or goods-to-person.</div></div></div>
+    <div class="flow-step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Replenishment</div><div class="step-desc">When a pick face runs out, WMS automatically triggers a move from reserve storage. Keeps pickers moving without stopping.</div></div></div>
+    <div class="flow-step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Sorting & consolidation</div><div class="step-desc">In batch/zone picking, items from different areas for the same order are brought together and sorted into the correct order containers.</div></div></div>
+    <div class="flow-step"><div class="step-num">6</div><div class="step-body"><div class="step-title">Packing</div><div class="step-desc">Items verified by scan, placed in the correct box, sealed. Shipping labels printed at the pack station.</div></div></div>
+    <div class="flow-step"><div class="step-num">7</div><div class="step-body"><div class="step-title">Shipping</div><div class="step-desc">Packages sorted by carrier/route, loaded onto trucks. WMS sends shipment confirmation to ERP and triggers customer notification.</div></div></div>
+  </div>
+  <h2>Picking methods</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-title">RF / Scan</div><p>Handheld scanner. WMS guides via screen prompts. Most common method worldwide.</p></div>
+    <div class="card"><div class="card-title">Voice picking</div><p>WMS talks to worker via headset. Hands-free. Great in cold storage.</p></div>
+    <div class="card"><div class="card-title">Pick-to-light</div><p>Lights on shelf slots illuminate to guide the picker. Very fast in dense pick areas.</p></div>
+    <div class="card"><div class="card-title">Goods-to-person</div><p>Robots bring the shelf to the worker. Worker never walks the floor.</p></div>
+  </div>
+  <div class="video-list">
+    <a class="video-link" href="https://www.youtube.com/watch?v=7_HqzDzgMqE" target="_blank" rel="noopener">
+      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+      <div class="video-meta"><div class="video-title">Order Picking Methods in a Warehouse</div><div class="video-sub">Single, batch, zone, and wave explained — ~8 min</div></div>
+      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+  </div>
+  <button class="nav-btn" onclick="go(6)">Next: What is a WMS? <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+</div>
+
+<!-- Page 6 -->
+<div class="page" id="page-6">
+  <h1>What is a WMS?</h1>
+  <p class="page-sub">module 07 / 08 &nbsp;·&nbsp; the software brain of the warehouse</p>
+  <p>A Warehouse Management System (WMS) directs every movement of inventory and labor — from the moment goods arrive at the dock to the moment a shipment leaves.</p>
+  <div class="callout callout-teal">
+    Think of the WMS as the <strong>GPS for the warehouse floor.</strong> Workers don't need to memorize where things are or decide what to do next — the system tells them, optimizes the route, and tracks every step.
+  </div>
+  <h2>What a WMS does</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">📍</div><div class="card-title">Location tracking</div><p>Knows exactly what inventory is in every bin, in real time.</p></div>
+    <div class="card"><div class="card-icon">👥</div><div class="card-title">Labor management</div><p>Assigns tasks to workers, tracks productivity, balances workload.</p></div>
+    <div class="card"><div class="card-icon">📊</div><div class="card-title">Wave optimization</div><p>Sequences picks and moves to minimize travel and maximize throughput.</p></div>
+    <div class="card"><div class="card-icon">🔌</div><div class="card-title">ERP & carrier integration</div><p>Connects to SAP, Oracle, NetSuite, FedEx, UPS, and more.</p></div>
+    <div class="card"><div class="card-icon">🤖</div><div class="card-title">Automation control</div><p>Directs conveyors, sorters, carousels, and autonomous mobile robots (AMRs).</p></div>
+    <div class="card"><div class="card-icon">📈</div><div class="card-title">KPIs & reporting</div><p>Fill rate, order accuracy, dock-to-stock time, lines per hour, and more.</p></div>
+  </div>
+  <h2>WMS vs. ERP — the most common question</h2>
+  <table class="kv-table">
+    <tr><td>ERP (SAP, Oracle)</td><td>Manages the business — finance, procurement, sales orders, HR. Knows "we have 1,000 units" but not exactly where they are.</td></tr>
+    <tr><td>WMS (Made4net)</td><td>Manages the warehouse floor — every bin, every move, every scan. Knows "100 units are in Aisle A, Bay 03, Level 2."</td></tr>
+    <tr><td>Integration</td><td>ERP sends orders to WMS. WMS sends receipt confirmations and shipment records back to ERP. They solve different problems and work together.</td></tr>
+  </table>
+  <h2>Daily WMS terminology</h2>
+  <table class="kv-table">
+    <tr><td>Task</td><td>A directed instruction to move inventory from location A to B. Every worker action is a task.</td></tr>
+    <tr><td>Wave</td><td>A batch of orders released to the floor together for coordinated picking.</td></tr>
+    <tr><td>Directed putaway</td><td>The system decides where to store incoming inventory based on configured rules.</td></tr>
+    <tr><td>Slotting</td><td>Placing fast-moving items closest to the packing area to minimize picker travel time.</td></tr>
+    <tr><td>Allocation</td><td>Reserving specific inventory units for a specific order.</td></tr>
+  </table>
+  <div class="video-list">
+    <a class="video-link" href="https://www.youtube.com/watch?v=Zm4AEt2_Gyk" target="_blank" rel="noopener">
+      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+      <div class="video-meta"><div class="video-title">What is a WMS? (Explained)</div><div class="video-sub">Functions and benefits — ~6 min</div></div>
+      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+    <a class="video-link" href="https://www.youtube.com/watch?v=8fk1JbECzOE" target="_blank" rel="noopener">
+      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+      <div class="video-meta"><div class="video-title">WMS vs ERP — What's the Difference?</div><div class="video-sub">Clearly explained — ~5 min</div></div>
+      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+  </div>
+  <button class="nav-btn" onclick="go(7)">Next: Your role <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+</div>
+
+<!-- Page 7 -->
+<div class="page" id="page-7">
+  <h1>Implementation & QA</h1>
+  <p class="page-sub">module 08 / 08 &nbsp;·&nbsp; your job and how it all connects</p>
+  <p>As an Implementation Specialist, you sit between the software and the real-world warehouse — making sure the WMS is correctly configured, tested, and working before a customer goes live.</p>
+  <div class="flow">
+    <div class="flow-step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Discovery</div><div class="step-desc">Learn the customer's warehouse: layout, processes, ERP, order volumes, and any special requirements. Document the current state, design the WMS-enabled future state.</div></div></div>
+    <div class="flow-step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Configuration</div><div class="step-desc">Set up location master, zones, item master, users, workflows, wave rules, putaway rules, and carrier integrations. You're building the digital twin of their warehouse.</div></div></div>
+    <div class="flow-step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Integration setup</div><div class="step-desc">Connect the WMS to their ERP and carriers. Test that orders flow in correctly and confirmations flow out. Common formats: EDI, flat files, REST APIs.</div></div></div>
+    <div class="flow-step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Testing (QA)</div><div class="step-desc">Test every process end-to-end: receiving, put-away, picking, packing, shipping, returns, cycle counting. Write test scripts, log defects, retest after fixes.</div></div></div>
+    <div class="flow-step"><div class="step-num">5</div><div class="step-body"><div class="step-title">UAT</div><div class="step-desc">The customer's team runs real scenarios with real data. You support, fix issues, and get formal sign-off. The final gate before go-live.</div></div></div>
+    <div class="flow-step"><div class="step-num">6</div><div class="step-body"><div class="step-title">Go-live & hypercare</div><div class="step-desc">System goes live. You're on-site or on-call for the first days and weeks. Intense — but this is where everything you built gets proven.</div></div></div>
+  </div>
+  <h2>What makes a great implementor</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-icon">🔍</div><div class="card-title">Curiosity</div><p>Every warehouse is different. Ask the right questions before touching any configuration.</p></div>
+    <div class="card"><div class="card-icon">✅</div><div class="card-title">Process discipline</div><p>If you skip a test case because "it'll probably work," it won't.</p></div>
+    <div class="card"><div class="card-icon">💬</div><div class="card-title">Communication</div><p>Translate between warehouse workers who know the floor and developers who know the code.</p></div>
+    <div class="card"><div class="card-icon">🧩</div><div class="card-title">Systems thinking</div><p>A change to putaway rules might break replenishment. See the whole picture.</p></div>
+  </div>
+  <div class="callout callout-teal">
+    <strong>Made4net's positioning:</strong> The warehouse is where supply chain investment either pays off or falls apart. A WMS is not just software — it's the execution layer that makes everything else work. That's the value you deliver to every customer.
+  </div>
+  <hr>
+  <h2>Quick glossary</h2>
+  <div class="gloss-grid">
+    <div><div class="gloss-item"><div class="gloss-term">PO</div><div class="gloss-def">Purchase Order — request placed with a supplier</div></div>
+    <div class="gloss-item"><div class="gloss-term">SO</div><div class="gloss-def">Sales Order — customer order for outbound shipment</div></div>
+    <div class="gloss-item"><div class="gloss-term">ASN</div><div class="gloss-def">Advanced Shipment Notice from supplier</div></div>
+    <div class="gloss-item"><div class="gloss-term">BOL</div><div class="gloss-def">Bill of Lading — legal shipping document</div></div>
+    <div class="gloss-item"><div class="gloss-term">SKU</div><div class="gloss-def">Unique product identifier</div></div>
+    <div class="gloss-item"><div class="gloss-term">LP / License Plate</div><div class="gloss-def">Pallet-level tracking barcode</div></div>
+    <div class="gloss-item"><div class="gloss-term">FIFO / FEFO</div><div class="gloss-def">Inventory rotation rules by date</div></div></div>
+    <div><div class="gloss-item"><div class="gloss-term">Wave</div><div class="gloss-def">Batch of orders released to the floor together</div></div>
+    <div class="gloss-item"><div class="gloss-term">Pick face</div><div class="gloss-def">Accessible slot workers pick individual units from</div></div>
+    <div class="gloss-item"><div class="gloss-term">Allocation</div><div class="gloss-def">Reserving inventory for a specific order</div></div>
+    <div class="gloss-item"><div class="gloss-term">Slotting</div><div class="gloss-def">Optimizing item placement to minimize travel</div></div>
+    <div class="gloss-item"><div class="gloss-term">ERP</div><div class="gloss-def">Business system: SAP, Oracle, NetSuite</div></div>
+    <div class="gloss-item"><div class="gloss-term">3PL</div><div class="gloss-def">Third-party logistics provider</div></div>
+    <div class="gloss-item"><div class="gloss-term">UAT</div><div class="gloss-def">User Acceptance Testing before go-live</div></div></div>
+  </div>
+  <div class="callout" style="margin-top:24px">
+    <strong>🎉 Guide complete!</strong> Ask your manager to walk you through a real customer configuration in Made4net as your next step.
+  </div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /layout -->
+
+<script>
+const pages = document.querySelectorAll('.page');
+const navItems = document.querySelectorAll('.nav-item');
+const fill = document.getElementById('progress-fill');
+const label = document.getElementById('progress-label');
+const total = pages.length;
+
+function go(idx) {
+  pages.forEach((p, i) => p.classList.toggle('active', i === idx));
+  navItems.forEach((n, i) => n.classList.toggle('active', i === idx));
+  fill.style.width = ((idx + 1) / total * 100) + '%';
+  label.textContent = 'Module ' + (idx + 1) + ' of ' + total;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+navItems.forEach((btn, i) => btn.addEventListener('click', () => go(i)));
+</script>
+</body>
+</html>
