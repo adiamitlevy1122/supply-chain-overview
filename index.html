@@ -327,20 +327,20 @@
 
   <div class="nl" style="margin-top:8px">The warehouse</div>
   <button class="nav-item" data-page="3">
+    <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+    What is a WMS?
+  </button>
+  <button class="nav-item" data-page="4">
     <svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg>
     Warehouse 101
   </button>
-  <button class="nav-item" data-page="4">
+  <button class="nav-item" data-page="5">
     <svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="1"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
     Inbound
   </button>
-  <button class="nav-item" data-page="5">
+  <button class="nav-item" data-page="6">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 8 16 12 12 16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
     Outbound
-  </button>
-  <button class="nav-item" data-page="6">
-    <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-    What is a WMS?
   </button>
 
   <div class="nl" style="margin-top:8px">Your role</div>
@@ -454,108 +454,10 @@
   <button class="nav-btn" onclick="go(3)">Next: Warehouse 101 <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
 </div>
 
-<!-- Page 3 -->
+<!-- Page 3 — What is a WMS? (moved first under The Warehouse) -->
 <div class="page" id="page-3">
-  <h1>Warehouse 101</h1>
-  <p class="page-sub">module 04 / 08 &nbsp;·&nbsp; the physical environment</p>
-  <p>Before configuring a WMS, you need to understand how a warehouse is physically organized. Every software configuration decision maps to something real on the floor.</p>
-  <h2>Layout terminology</h2>
-  <table class="kv-table">
-    <tr><td>Dock door</td><td>Where trucks back up to load/unload. Inbound and outbound docks are often separate.</td></tr>
-    <tr><td>Staging area</td><td>Holding zone near the docks. Goods wait here before being put away or loaded onto a truck.</td></tr>
-    <tr><td>Aisle</td><td>Walkway between rows of racking. Aisle names/numbers form part of every location code.</td></tr>
-    <tr><td>Rack / Bay</td><td>The shelving structure, usually with multiple vertical levels.</td></tr>
-    <tr><td>Location / Bin</td><td>Specific addressable slot where inventory sits. Example: A-01-03-02 = Aisle A, Bay 01, Level 03, Slot 02.</td></tr>
-    <tr><td>Zone</td><td>Logical grouping of locations by product type, temperature, or workflow. E.g., Frozen Zone, Pick Zone.</td></tr>
-    <tr><td>Reserve storage</td><td>Where full pallets or cases live. Replenished to pick faces when those run low.</td></tr>
-    <tr><td>Pick face</td><td>Accessible slot (ground or eye level) where workers pick individual units for orders.</td></tr>
-  </table>
-  <div class="callout callout-teal">
-    <strong>Location master:</strong> One of the first things you'll configure in any WMS implementation. A complete digital map of every slot in the warehouse — zone, aisle, rack, level, slot, and capacity. Getting this right is foundational. Everything else depends on it.
-  </div>
-  <h2>Recommended videos</h2>
-  <div class="video-list">
-    <a class="video-link" href="https://www.youtube.com/watch?v=Y-lBvI6u_hw" target="_blank" rel="noopener">
-      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-      <div class="video-meta"><div class="video-title">Behind the Scenes of an Amazon Warehouse (BBC)</div><div class="video-sub">Real facility floor tour — great visual introduction</div></div>
-      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-    </a>
-    <a class="video-link" href="https://www.youtube.com/watch?v=8dlHBh_q06A" target="_blank" rel="noopener">
-      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-      <div class="video-meta"><div class="video-title">Live Tour of a Real Warehouse Management System</div><div class="video-sub">Walks through a live WMS on an actual warehouse floor</div></div>
-      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-    </a>
-  </div>
-  <button class="nav-btn" onclick="go(4)">Next: Inbound operations <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
-</div>
-
-<!-- Page 4 -->
-<div class="page" id="page-4">
-  <h1>Inbound operations</h1>
-  <p class="page-sub">module 05 / 08 &nbsp;·&nbsp; how goods enter the warehouse</p>
-  <p>Inbound is where inventory is created in the system. Errors here cascade downstream — garbage in, garbage out. Getting receiving right is non-negotiable.</p>
-  <div class="flow">
-    <div class="flow-step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Appointment scheduling</div><div class="step-desc">Carriers book a time slot at the dock. Prevents congestion. Managed by the WMS or a Yard Management System (YMS).</div></div></div>
-    <div class="flow-step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Truck arrival & check-in</div><div class="step-desc">Driver arrives. Yard assigns a dock door. Truck backs in.</div></div></div>
-    <div class="flow-step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Unloading</div><div class="step-desc">Workers or forklifts move pallets/cases to the staging area, still linked to the PO or ASN.</div></div></div>
-    <div class="flow-step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Receiving</div><div class="step-desc">Workers scan barcodes, confirm quantities against the PO/ASN. WMS creates inventory records. Discrepancies (overages, shortages, damage) are flagged.</div></div></div>
-    <div class="flow-step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Quality check (QC)</div><div class="step-desc">Some warehouses inspect a sample before accepting goods. Failed items go to a hold location for supplier resolution.</div></div></div>
-    <div class="flow-step"><div class="step-num">6</div><div class="step-body"><div class="step-title">Put-away</div><div class="step-desc">WMS directs workers to specific storage locations based on configured rules (zone, velocity, product type). A scan confirms correct placement.</div></div></div>
-    <div class="flow-step"><div class="step-num">7</div><div class="step-body"><div class="step-title">Cross-docking (advanced)</div><div class="step-desc">Some items skip storage entirely — arrive, get sorted by outbound order, and are re-loaded the same day. Zero put-away cost, requires tight coordination.</div></div></div>
-  </div>
-  <div class="callout callout-teal">
-    <strong>Key concept — License Plate (LP/SSCC):</strong> A barcode label on a pallet representing all inventory inside it. One scan tells the system every SKU, quantity, lot, and expiry date on that pallet. Much faster than scanning each item individually.
-  </div>
-  <div class="video-list">
-    <a class="video-link" href="https://www.youtube.com/watch?v=64ewupf2z2E" target="_blank" rel="noopener">
-      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-      <div class="video-meta"><div class="video-title">Understanding Warehouse Management Systems — Beginners Series</div><div class="video-sub">Covers receiving, putaway, and inbound flow end-to-end</div></div>
-      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-    </a>
-  </div>
-  <button class="nav-btn" onclick="go(5)">Next: Outbound operations <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
-</div>
-
-<!-- Page 5 -->
-<div class="page" id="page-5">
-  <h1>Outbound operations</h1>
-  <p class="page-sub">module 06 / 08 &nbsp;·&nbsp; how orders leave the warehouse</p>
-  <p>Outbound is where most warehouse labor is concentrated and where accuracy pressure is highest. This is the make-or-break part of customer experience.</p>
-  <div class="flow">
-    <div class="flow-step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Order import & release</div><div class="step-desc">Sales Orders arrive from an ERP or e-commerce platform. WMS validates inventory availability and releases orders to the warehouse floor.</div></div></div>
-    <div class="flow-step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Wave planning</div><div class="step-desc">WMS groups orders into waves — batches optimized by shipping deadline, carrier, zone, or priority. One of the most powerful WMS features.</div></div></div>
-    <div class="flow-step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Picking</div><div class="step-desc">Workers collect items following an optimized path the WMS provides. Methods: single-order, batch pick, zone pick, or goods-to-person.</div></div></div>
-    <div class="flow-step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Replenishment</div><div class="step-desc">When a pick face runs out, WMS automatically triggers a move from reserve storage. Keeps pickers moving without stopping.</div></div></div>
-    <div class="flow-step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Sorting & consolidation</div><div class="step-desc">In batch/zone picking, items from different areas for the same order are brought together and sorted into the correct order containers.</div></div></div>
-    <div class="flow-step"><div class="step-num">6</div><div class="step-body"><div class="step-title">Packing</div><div class="step-desc">Items verified by scan, placed in the correct box, sealed. Shipping labels printed at the pack station.</div></div></div>
-    <div class="flow-step"><div class="step-num">7</div><div class="step-body"><div class="step-title">Shipping</div><div class="step-desc">Packages sorted by carrier/route, loaded onto trucks. WMS sends shipment confirmation to ERP and triggers customer notification.</div></div></div>
-  </div>
-  <h2>Picking methods</h2>
-  <div class="card-grid">
-    <div class="card"><div class="card-title">RF / Scan</div><p>Handheld scanner. WMS guides via screen prompts. Most common method worldwide.</p></div>
-    <div class="card"><div class="card-title">Voice picking</div><p>WMS talks to worker via headset. Hands-free. Great in cold storage.</p></div>
-    <div class="card"><div class="card-title">Pick-to-light</div><p>Lights on shelf slots illuminate to guide the picker. Very fast in dense pick areas.</p></div>
-    <div class="card"><div class="card-title">Goods-to-person</div><p>Robots bring the shelf to the worker. Worker never walks the floor.</p></div>
-  </div>
-  <div class="video-list">
-    <a class="video-link" href="https://www.youtube.com/watch?v=hBSEc5PMGCU" target="_blank" rel="noopener">
-      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-      <div class="video-meta"><div class="video-title">Maximize Warehouse Efficiency: 3 Best Order Picking Methods</div><div class="video-sub">Single, batch, zone, and wave picking explained clearly</div></div>
-      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-    </a>
-    <a class="video-link" href="https://www.youtube.com/watch?v=Sk1JYE6SoUw" target="_blank" rel="noopener">
-      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
-      <div class="video-meta"><div class="video-title">Warehouse Order Picking Strategies — FIFO, FEFO & More</div><div class="video-sub">Also covers rotation methods and outbound best practices</div></div>
-      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-    </a>
-  </div>
-  <button class="nav-btn" onclick="go(6)">Next: What is a WMS? <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
-</div>
-
-<!-- Page 6 -->
-<div class="page" id="page-6">
   <h1>What is a WMS?</h1>
-  <p class="page-sub">module 07 / 08 &nbsp;·&nbsp; the software brain of the warehouse</p>
+  <p class="page-sub">module 04 / 08 &nbsp;·&nbsp; the software brain of the warehouse</p>
   <p>A Warehouse Management System (WMS) directs every movement of inventory and labor — from the moment goods arrive at the dock to the moment a shipment leaves.</p>
   <div class="callout callout-teal">
     Think of the WMS as the <strong>GPS for the warehouse floor.</strong> Workers don't need to memorize where things are or decide what to do next — the system tells them, optimizes the route, and tracks every step.
@@ -595,7 +497,105 @@
       <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
     </a>
   </div>
-  <button class="nav-btn" onclick="go(7)">Next: Your role <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+  <button class="nav-btn" onclick="go(4)">Next: Warehouse 101 <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+</div>
+
+<!-- Page 4 — Warehouse 101 -->
+<div class="page" id="page-4">
+  <h1>Warehouse 101</h1>
+  <p class="page-sub">module 05 / 08 &nbsp;·&nbsp; the physical environment</p>
+  <p>Before configuring a WMS, you need to understand how a warehouse is physically organized. Every software configuration decision maps to something real on the floor.</p>
+  <h2>Layout terminology</h2>
+  <table class="kv-table">
+    <tr><td>Dock door</td><td>Where trucks back up to load/unload. Inbound and outbound docks are often separate.</td></tr>
+    <tr><td>Staging area</td><td>Holding zone near the docks. Goods wait here before being put away or loaded onto a truck.</td></tr>
+    <tr><td>Aisle</td><td>Walkway between rows of racking. Aisle names/numbers form part of every location code.</td></tr>
+    <tr><td>Rack / Bay</td><td>The shelving structure, usually with multiple vertical levels.</td></tr>
+    <tr><td>Location / Bin</td><td>Specific addressable slot where inventory sits. Example: A-01-03-02 = Aisle A, Bay 01, Level 03, Slot 02.</td></tr>
+    <tr><td>Zone</td><td>Logical grouping of locations by product type, temperature, or workflow. E.g., Frozen Zone, Pick Zone.</td></tr>
+    <tr><td>Reserve storage</td><td>Where full pallets or cases live. Replenished to pick faces when those run low.</td></tr>
+    <tr><td>Pick face</td><td>Accessible slot (ground or eye level) where workers pick individual units for orders.</td></tr>
+  </table>
+  <div class="callout callout-teal">
+    <strong>Location master:</strong> One of the first things you'll configure in any WMS implementation. A complete digital map of every slot in the warehouse — zone, aisle, rack, level, slot, and capacity. Getting this right is foundational. Everything else depends on it.
+  </div>
+  <h2>Recommended videos</h2>
+  <div class="video-list">
+    <a class="video-link" href="https://www.youtube.com/watch?v=Y-lBvI6u_hw" target="_blank" rel="noopener">
+      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+      <div class="video-meta"><div class="video-title">Behind the Scenes of an Amazon Warehouse (BBC)</div><div class="video-sub">Real facility floor tour — great visual introduction</div></div>
+      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+    <a class="video-link" href="https://www.youtube.com/watch?v=8dlHBh_q06A" target="_blank" rel="noopener">
+      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+      <div class="video-meta"><div class="video-title">Live Tour of a Real Warehouse Management System</div><div class="video-sub">Walks through a live WMS on an actual warehouse floor</div></div>
+      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+  </div>
+  <button class="nav-btn" onclick="go(5)">Next: Inbound operations <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+</div>
+
+<!-- Page 5 — Inbound -->
+<div class="page" id="page-5">
+  <h1>Inbound operations</h1>
+  <p class="page-sub">module 06 / 08 &nbsp;·&nbsp; how goods enter the warehouse</p>
+  <p>Inbound is where inventory is created in the system. Errors here cascade downstream — garbage in, garbage out. Getting receiving right is non-negotiable.</p>
+  <div class="flow">
+    <div class="flow-step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Appointment scheduling</div><div class="step-desc">Carriers book a time slot at the dock. Prevents congestion. Managed by the WMS or a Yard Management System (YMS).</div></div></div>
+    <div class="flow-step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Truck arrival & check-in</div><div class="step-desc">Driver arrives. Yard assigns a dock door. Truck backs in.</div></div></div>
+    <div class="flow-step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Unloading</div><div class="step-desc">Workers or forklifts move pallets/cases to the staging area, still linked to the PO or ASN.</div></div></div>
+    <div class="flow-step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Receiving</div><div class="step-desc">Workers scan barcodes, confirm quantities against the PO/ASN. WMS creates inventory records. Discrepancies (overages, shortages, damage) are flagged.</div></div></div>
+    <div class="flow-step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Quality check (QC)</div><div class="step-desc">Some warehouses inspect a sample before accepting goods. Failed items go to a hold location for supplier resolution.</div></div></div>
+    <div class="flow-step"><div class="step-num">6</div><div class="step-body"><div class="step-title">Put-away</div><div class="step-desc">WMS directs workers to specific storage locations based on configured rules (zone, velocity, product type). A scan confirms correct placement.</div></div></div>
+    <div class="flow-step"><div class="step-num">7</div><div class="step-body"><div class="step-title">Cross-docking (advanced)</div><div class="step-desc">Some items skip storage entirely — arrive, get sorted by outbound order, and are re-loaded the same day. Zero put-away cost, requires tight coordination.</div></div></div>
+  </div>
+  <div class="callout callout-teal">
+    <strong>Key concept — License Plate (LP/SSCC):</strong> A barcode label on a pallet representing all inventory inside it. One scan tells the system every SKU, quantity, lot, and expiry date on that pallet. Much faster than scanning each item individually.
+  </div>
+  <div class="video-list">
+    <a class="video-link" href="https://www.youtube.com/watch?v=nz69i6l7SzI" target="_blank" rel="noopener">
+      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+      <div class="video-meta"><div class="video-title">Warehouse Inbound Process: Unloading, Receiving, VAS, Putaway</div><div class="video-sub">Step-by-step walkthrough of the full inbound flow</div></div>
+      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+  </div>
+  <button class="nav-btn" onclick="go(6)">Next: Outbound operations <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+</div>
+
+<!-- Page 6 — Outbound -->
+<div class="page" id="page-6">
+  <h1>Outbound operations</h1>
+  <p class="page-sub">module 07 / 08 &nbsp;·&nbsp; how orders leave the warehouse</p>
+  <p>Outbound is where most warehouse labor is concentrated and where accuracy pressure is highest. This is the make-or-break part of customer experience.</p>
+  <div class="flow">
+    <div class="flow-step"><div class="step-num">1</div><div class="step-body"><div class="step-title">Order import & release</div><div class="step-desc">Sales Orders arrive from an ERP or e-commerce platform. WMS validates inventory availability and releases orders to the warehouse floor.</div></div></div>
+    <div class="flow-step"><div class="step-num">2</div><div class="step-body"><div class="step-title">Wave planning</div><div class="step-desc">WMS groups orders into waves — batches optimized by shipping deadline, carrier, zone, or priority. One of the most powerful WMS features.</div></div></div>
+    <div class="flow-step"><div class="step-num">3</div><div class="step-body"><div class="step-title">Picking</div><div class="step-desc">Workers collect items following an optimized path the WMS provides. Methods: single-order, batch pick, zone pick, or goods-to-person.</div></div></div>
+    <div class="flow-step"><div class="step-num">4</div><div class="step-body"><div class="step-title">Replenishment</div><div class="step-desc">When a pick face runs out, WMS automatically triggers a move from reserve storage. Keeps pickers moving without stopping.</div></div></div>
+    <div class="flow-step"><div class="step-num">5</div><div class="step-body"><div class="step-title">Sorting & consolidation</div><div class="step-desc">In batch/zone picking, items from different areas for the same order are brought together and sorted into the correct order containers.</div></div></div>
+    <div class="flow-step"><div class="step-num">6</div><div class="step-body"><div class="step-title">Packing</div><div class="step-desc">Items verified by scan, placed in the correct box, sealed. Shipping labels printed at the pack station.</div></div></div>
+    <div class="flow-step"><div class="step-num">7</div><div class="step-body"><div class="step-title">Shipping</div><div class="step-desc">Packages sorted by carrier/route, loaded onto trucks. WMS sends shipment confirmation to ERP and triggers customer notification.</div></div></div>
+  </div>
+  <h2>Picking methods</h2>
+  <div class="card-grid">
+    <div class="card"><div class="card-title">RF / Scan</div><p>Handheld scanner. WMS guides via screen prompts. Most common method worldwide.</p></div>
+    <div class="card"><div class="card-title">Voice picking</div><p>WMS talks to worker via headset. Hands-free. Great in cold storage.</p></div>
+    <div class="card"><div class="card-title">Pick-to-light</div><p>Lights on shelf slots illuminate to guide the picker. Very fast in dense pick areas.</p></div>
+    <div class="card"><div class="card-title">Goods-to-person</div><p>Robots bring the shelf to the worker. Worker never walks the floor.</p></div>
+  </div>
+  <div class="video-list">
+    <a class="video-link" href="https://www.youtube.com/watch?v=hBSEc5PMGCU" target="_blank" rel="noopener">
+      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+      <div class="video-meta"><div class="video-title">Maximize Warehouse Efficiency: 3 Best Order Picking Methods</div><div class="video-sub">Single, batch, zone, and wave picking explained clearly</div></div>
+      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+    <a class="video-link" href="https://www.youtube.com/watch?v=Sk1JYE6SoUw" target="_blank" rel="noopener">
+      <div class="video-thumb"><svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+      <div class="video-meta"><div class="video-title">Warehouse Order Picking Strategies — FIFO, FEFO & More</div><div class="video-sub">Also covers rotation methods and outbound best practices</div></div>
+      <svg class="ext-icon" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+    </a>
+  </div>
+  <button class="nav-btn" onclick="go(7)">Next: Implementation & QA <svg viewBox="0 0 24 24"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
 </div>
 
 <!-- Page 7 -->
